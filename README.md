@@ -46,7 +46,8 @@ StudentManagement/
 │   └── postgres/
 │       └── docker-compose.yml      # PostgreSQL 17 container
 ├── extras/
-│   └── StudentSwingView.java       # optional Swing GUI (not compiled by default)
+│   ├── StudentSwingView.java       # optional Swing GUI (not compiled by default)
+│   └── StudentWebView.java         # optional web page on http://localhost:8081
 ├── sql/
 │   └── schema.sql                  # creates the student table
 ├── src/
@@ -138,6 +139,17 @@ Age: 20
 ## Optional: Swing GUI
 
 `extras/StudentSwingView.java` is an **optional Swing GUI**. It is **not part of the lecturer's lesson** and is **not compiled by default** because it lives outside `src/`. To try it, move it back into `src/view/` yourself.
+
+## Optional: Web Interface
+
+`extras/StudentWebView.java` is a small **optional web page** for adding and listing students in the browser. It uses only the JDK (`com.sun.net.httpserver`) and calls `StudentController`, like the console view. It is **not part of the lecturer's lesson**.
+
+1. Make sure **Docker PostgreSQL is running** (`docker compose up -d`) and the `student` table exists.
+2. In IntelliJ IDEA, right-click the `extras` folder > **Mark Directory as** > **Sources Root**.
+3. Run `StudentWebView` (it has its own `main` method).
+4. Open <http://localhost:8081> in your browser.
+
+> Marking `extras` as a Sources Root also makes IntelliJ compile `StudentSwingView.java` (it compiles fine). IntelliJ may show a "package name does not correspond to the file path" warning for it. That is harmless.
 
 ## Known Issue
 
